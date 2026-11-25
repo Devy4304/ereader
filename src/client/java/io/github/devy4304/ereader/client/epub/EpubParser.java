@@ -33,6 +33,10 @@ public final class EpubParser {
     private static final int MAX_ENTRIES = 4096;
     private static final int MAX_ENTRY_BYTES = 16 * 1024 * 1024;
     private static final int MAX_TOTAL_BYTES = 64 * 1024 * 1024;
+    private static final int MAX_SPINE_ITEMS = 1024;
+    private static final int MAX_SPINE_BYTES = 32 * 1024 * 1024;
+    private static final int MAX_CONTENT_NODES = 250_000;
+    private static final int MAX_XML_DEPTH = 128;
 
     private EpubParser() {}
 
@@ -69,6 +73,9 @@ public final class EpubParser {
         List<EpubBook.Block> blocks = new ArrayList<>();
         Map<EpubBook.Target, EpubBook.Position> positions = new LinkedHashMap<>();
         NodeList spine = opf.getElementsByTagNameNS("*", "itemref");
+        if (spine.getLength() > MAX_SPINE_ITEMS) throw new IOException("Too many EPUB spine items");
+        int spineBytes = 0;
+        int[] contentNodes = {0};
         for (int i = 0; i < spine.getLength(); i++) {
             if (i > 0) blocks.add(new EpubBook.ChapterBreak());
             String id = ((Element) spine.item(i)).getAttribute("idref");
@@ -76,11 +83,14 @@ public final class EpubParser {
             if (item == null) throw new IOException("Unknown spine item: " + id);
             if (!item.type.equals("application/xhtml+xml"))
                 throw new IOException("Unsupported spine media type: " + item.type);
-            Document chapter = xml(required(entries, item.path));
+            byte[] chapterBytes = required(entries, item.path);
+            if (chapterBytes.length > MAX_SPINE_BYTES - spineBytes) throw new IOException("EPUB spine exceeds expansion limit");
+            spineBytes += chapterBytes.length;
+            Document chapter = xml(chapterBytes);
             NodeList bodies = chapter.getElementsByTagNameNS("*", "body");
             if (bodies.getLength() == 0) throw new IOException("XHTML has no body: " + item.path);
             positions.putIfAbsent(new EpubBook.Target(item.path, null), new EpubBook.Position(blocks.size(), 0));
-            Content content = new Content(blocks, images, item.path, positions, chapter, entries);
+            Content content = new Content(blocks, images, item.path, positions, chapter, entries, contentNodes);
             content.walk(bodies.item(0));
             content.flush();
         }
@@ -218,6 +228,7 @@ public final class EpubParser {
             factory.setExpandEntityReferences(false);
             factory.setAttribute(XMLConstants.ACCESS_EXTERNAL_DTD, "");
             factory.setAttribute(XMLConstants.ACCESS_EXTERNAL_SCHEMA, "");
+            factory.setAttribute("http://www.oracle.com/xml/jaxp/properties/maxElementDepth", MAX_XML_DEPTH);
             var builder = factory.newDocumentBuilder();
             builder.setErrorHandler(new org.xml.sax.helpers.DefaultHandler() {
                 @Override public void fatalError(org.xml.sax.SAXParseException e) throws SAXException { throw e; }
@@ -268,17 +279,19 @@ public final class EpubParser {
         private final List<EpubBook.ItalicRange> italics = new ArrayList<>();
         private final List<EpubBook.FontSizeRange> fontSizes = new ArrayList<>();
         private final List<Rule> rules = new ArrayList<>();
+        private final int[] contentNodes;
         private boolean italic;
         private double fontSize = 1;
         private boolean pendingSpacing;
         private boolean structuralNewline;
         private boolean afterImage;
 
-        Content(List<EpubBook.Block> blocks, Map<String, byte[]> images, String base, Map<EpubBook.Target, EpubBook.Position> positions, Document chapter, Map<String, byte[]> entries) {
+        Content(List<EpubBook.Block> blocks, Map<String, byte[]> images, String base, Map<EpubBook.Target, EpubBook.Position> positions, Document chapter, Map<String, byte[]> entries, int[] contentNodes) {
             this.blocks = blocks;
             this.images = images;
             this.base = base;
             this.positions = positions;
+            this.contentNodes = contentNodes;
             NodeList elements = chapter.getElementsByTagNameNS("*", "*");
             int totalCss = 0;
             for (int i = 0; i < elements.getLength() && rules.size() < 512; i++) {
@@ -383,6 +396,7 @@ public final class EpubParser {
         }
 
         void walk(Node node) throws IOException {
+            if (++contentNodes[0] > MAX_CONTENT_NODES) throw new IOException("EPUB content exceeds node limit");
             if (node.getNodeType() == Node.TEXT_NODE || node.getNodeType() == Node.CDATA_SECTION_NODE) {
                 int start = text.length();
                 String value = node.getNodeValue();

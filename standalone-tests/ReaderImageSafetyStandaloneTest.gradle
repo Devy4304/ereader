@@ -1,0 +1,15 @@
+allprojects {
+	afterEvaluate { project ->
+		def compileImageSafety = tasks.register('compileImageSafety', JavaCompile) {
+			source = files('standalone-tests/ReaderImageSafetyStandaloneTest.java')
+			classpath = sourceSets.client.runtimeClasspath
+			destinationDirectory = layout.buildDirectory.dir('image-safety')
+		}
+		tasks.register('runImageSafety', JavaExec) {
+			dependsOn compileImageSafety
+			classpath = files(compileImageSafety.flatMap { it.destinationDirectory }) + sourceSets.client.runtimeClasspath
+			mainClass = 'io.github.devy4304.ereader.client.ReaderImageSafetyStandaloneTest'
+			maxHeapSize = '128m'
+		}
+	}
+}

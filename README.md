@@ -12,6 +12,8 @@ Choose Close Book in the library to return to the sleep screen; reopening the bo
 
 To use custom TrueType fonts, put `.ttf` files in `ereader/fonts` in the game directory (for an IDE run, `run\ereader\fonts`). Open the library's Reading Style menu and cycle the Font button to choose one. Use Refresh fonts after adding or replacing files while the game is running. Fonts such as Bookerly are not included; use legally obtained font files.
 
+For safety, EPUBs are limited to 1,024 spine items, 32 MiB of expanded spine content, 250,000 content nodes, and XML nesting depth 128, in addition to archive size limits. Images exceeding 4,096 pixels on either side or 16 million pixels are not displayed. Large or complex books may still take time and memory to load; use trusted files. Saved page numbers for other books may point to a different passage after changing reading style.
+
 ## Building
 
 Use Java 25 and run `gradlew.bat build` on Windows.

@@ -52,6 +52,13 @@ public final class EpubParserStandaloneTest {
         catch (IOException expected) { }
     }
 
+    private static void rejects(Map<String, byte[]> entries, String message) throws Exception {
+        try { parse(entries); throw new AssertionError("Expected IOException: " + message); }
+        catch (IOException expected) {
+            if (!expected.getMessage().contains(message)) throw expected;
+        }
+    }
+
     public static void main(String[] args) throws Exception {
         EpubBook result = parse(book());
         if (!result.toc().isEmpty()) throw new AssertionError(result.toc());
@@ -236,6 +243,36 @@ public final class EpubParserStandaloneTest {
         invalid = book();
         invalid.put("large", new byte[16 * 1024 * 1024 + 1]);
         rejects(invalid);
+        Map<String, byte[]> repeated = book();
+        repeated.put("OPS/book.opf", bytes("<package><manifest><item id='a' href='a.xhtml' media-type='application/xhtml+xml'/>"
+                + "</manifest><spine>" + "<itemref idref='a'/>".repeat(1025) + "</spine></package>"));
+        rejects(repeated, "Too many EPUB spine items");
+        repeated.put("OPS/book.opf", bytes("<package><manifest><item id='a' href='a.xhtml' media-type='application/xhtml+xml'/>"
+                + "</manifest><spine>" + "<itemref idref='a'/>".repeat(1024) + "</spine></package>"));
+        if (parse(repeated).blocks().size() != 2047) throw new AssertionError("repeated spine order");
+        repeated.put("OPS/book.opf", bytes("<package><manifest><item id='a' href='a.xhtml' media-type='application/xhtml+xml'/>"
+                + "</manifest><spine>" + "<itemref idref='a'/>".repeat(33) + "</spine></package>"));
+        repeated.put("OPS/a.xhtml", bytes("<html><body>" + "x".repeat(1024 * 1024) + "</body></html>"));
+        rejects(repeated, "EPUB spine exceeds expansion limit");
+        repeated.put("OPS/book.opf", bytes("<package><manifest><item id='a' href='a.xhtml' media-type='application/xhtml+xml'/>"
+                + "</manifest><spine>" + "<itemref idref='a'/>".repeat(3) + "</spine></package>"));
+        repeated.put("OPS/a.xhtml", bytes("<html><body>" + "<span>x</span>".repeat(42000) + "</body></html>"));
+        rejects(repeated, "EPUB content exceeds node limit");
+        Map<String, byte[]> deep = book();
+        deep.put("OPS/b.xhtml", bytes("<html><body>" + "<span>".repeat(126) + "x" + "</span>".repeat(126) + "</body></html>"));
+        if (!parse(deep).blocks().getFirst().equals(new EpubBook.Text("x"))) throw new AssertionError("depth limit boundary");
+        deep.put("OPS/b.xhtml", bytes("<html><body>" + "<span>".repeat(128) + "x" + "</span>".repeat(128) + "</body></html>"));
+        rejects(deep, "Invalid or unsafe EPUB XML");
+        Map<String, byte[]> deepNav = book();
+        deepNav.put("OPS/book.opf", bytes("<package><manifest><item id='a' href='a.xhtml' media-type='application/xhtml+xml'/>"
+                + "<item id='nav' href='nav.xhtml' media-type='application/xhtml+xml' properties='nav'/>"
+                + "</manifest><spine><itemref idref='a'/></spine></package>"));
+        deepNav.put("OPS/nav.xhtml", bytes("<html xmlns:epub='http://www.idpf.org/2007/ops'><nav epub:type='toc'>"
+                + "<ol><li><ol>".repeat(70) + "</ol></li></ol>".repeat(70) + "</nav></html>"));
+        rejects(deepNav, "Invalid or unsafe EPUB XML");
+        ncx.put("OPS/toc.ncx", bytes("<ncx><navMap>" + "<navPoint>".repeat(127)
+                + "</navPoint>".repeat(127) + "</navMap></ncx>"));
+        rejects(ncx, "Invalid or unsafe EPUB XML");
         System.out.println("EPUB standalone tests passed");
     }
 }

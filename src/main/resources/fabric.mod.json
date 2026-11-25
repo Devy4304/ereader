@@ -5,13 +5,9 @@
 	"name": "Minecraft Ereader",
 	"description": "Read local EPUB and text files on an in-world e-reader.",
 	"authors": [
-		"Me!"
+		"Devy4304"
 	],
-	"contact": {
-		"homepage": "https://fabricmc.net/",
-		"sources": "https://github.com/FabricMC/fabric-example-mod"
-	},
-	"license": "All-Rights-Reserved",
+	"license": "CC0",
 	"icon": "assets/ereader/icon.png",
 	"environment": "*",
 	"entrypoints": {

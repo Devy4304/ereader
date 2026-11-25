@@ -46,6 +46,15 @@ public class ReaderLayoutTest {
 		check(mixedPages.get(0).lines().get(1).runs().get(1).x() == 2);
 		check(mixedPages.get(1).image() != null);
 		check(mixedPages.get(2).lines().get(0).text().equals("next"));
+		ReaderLayout repeated = new ReaderLayout(8, 2, String::length);
+		repeated.addInlineImage(large, 2);
+		repeated.addInlineImage(large, 2);
+		var repeatedPages = repeated.finish();
+		check(repeatedPages.get(0).image() == repeatedPages.get(1).image());
+		check(repeatedPages.get(0).image() != large);
+		ReaderLayout longLine = new ReaderLayout(80, 20, String::length);
+		longLine.addText("x".repeat(200_000));
+		check(longLine.finish().size() == 125);
 		ReaderLayout unknown = new ReaderLayout(8, 2, String::length);
 		unknown.addInlineImage(new byte[]{1}, 2);
 		check(unknown.finish().get(0).image() != null);

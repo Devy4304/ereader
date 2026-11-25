@@ -3,7 +3,9 @@ package io.github.devy4304.ereader.client;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.IdentityHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.function.ToIntFunction;
 import javax.imageio.ImageIO;
 import javax.imageio.stream.ImageInputStream;
@@ -55,6 +57,7 @@ public final class ReaderLayout {
 	private final List<Line> pending = new ArrayList<>();
 	private int pendingSlots;
 	private final List<Atom> inlineLine = new ArrayList<>();
+	private final Map<byte[], byte[]> imageCopies = new IdentityHashMap<>();
 	private boolean afterPage;
 	private record Atom(String text, byte[] image, int width, int height, boolean page, boolean italic, float scale) { }
 
@@ -73,22 +76,25 @@ public final class ReaderLayout {
 				addLine(new Line("", false));
 				continue;
 			}
-			while (!remaining.isEmpty()) {
-				int end = 0;
+			int start = 0;
+			while (start < remaining.length()) {
+				int end = start;
 				int whitespace = -1;
 				while (end < remaining.length()) {
 					int next = end + Character.charCount(remaining.codePointAt(end));
-					if (measure.applyAsInt(remaining.substring(0, next)) > width && end > 0) break;
+					if (measure.applyAsInt(remaining.substring(start, next)) > width && end > start) break;
 					if (Character.isWhitespace(remaining.codePointAt(end))) whitespace = end;
 					end = next;
 				}
 				if (end == remaining.length()) {
-					addLine(new Line(remaining, false));
+					addLine(new Line(remaining.substring(start), false));
 					break;
 				}
-				int split = Character.isWhitespace(remaining.codePointAt(end)) ? end : whitespace > 0 ? whitespace : end;
-				String line = remaining.substring(0, split).stripTrailing();
-				remaining = remaining.substring(split).stripLeading();
+				int split = Character.isWhitespace(remaining.codePointAt(end)) ? end : whitespace > start ? whitespace : end;
+				String line = remaining.substring(start, split).stripTrailing();
+				start = split;
+				while (start < remaining.length() && Character.isWhitespace(remaining.codePointAt(start)))
+					start += Character.charCount(remaining.codePointAt(start));
 				addLine(new Line(line, line.indexOf(' ') >= 0));
 			}
 		}
@@ -116,6 +122,7 @@ public final class ReaderLayout {
 	/** Uses intrinsic image dimensions; small images are fitted to one text line. */
 	public void addInlineImage(byte[] image, int lineHeight) {
 		if (lineHeight <= 0) throw new IllegalArgumentException("Invalid line height");
+		image = imageCopies.computeIfAbsent(image, bytes -> bytes.clone());
 		int w = 0, h = 0;
 		try (ImageInputStream input = new MemoryCacheImageInputStream(new ByteArrayInputStream(image))) {
 			if (input != null) {
@@ -134,13 +141,13 @@ public final class ReaderLayout {
 			int displayWidth = Math.max(1, (int) Math.round(w * factor));
 			int displayHeight = Math.max(1, (int) Math.round(h * factor));
 			int slots = (displayHeight + lineHeight - 1) / lineHeight;
-			addLine(new Line("", false, List.of(new Run(null, image.clone(), (width - displayWidth) / 2, displayWidth, displayHeight, false)), slots));
+			addLine(new Line("", false, List.of(new Run(null, image, (width - displayWidth) / 2, displayWidth, displayHeight, false)), slots));
 			afterPage = true;
 			return;
 		}
 		int displayHeight = small ? Math.min(h, lineHeight) : 0;
 		int displayWidth = small ? Math.max(1, Math.round(w * (displayHeight / (float) h))) : 0;
-		layoutAtom(new Atom(null, image.clone(), displayWidth, displayHeight, !small, false, 1));
+		layoutAtom(new Atom(null, image, displayWidth, displayHeight, !small, false, 1));
 	}
 
 	/** Ends the current line at a spine-document boundary without adding a blank line. */
