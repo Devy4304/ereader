@@ -128,6 +128,16 @@ public final class ReaderLayout {
 			}
 		} catch (IOException | RuntimeException ignored) { }
 		boolean small = w > 0 && h > 0 && w <= (long) lineHeight * 2 && h <= (long) lineHeight * 2 && w <= width;
+		if (!small && w > 0 && h > 0 && (long) w >= (long) h * 3 && height >= 4) {
+			if (!inlineLine.isEmpty()) emitInline(inlineLine, false);
+			double factor = Math.min((double) width / w, (double) (height / 3) * lineHeight / h);
+			int displayWidth = Math.max(1, (int) Math.round(w * factor));
+			int displayHeight = Math.max(1, (int) Math.round(h * factor));
+			int slots = (displayHeight + lineHeight - 1) / lineHeight;
+			addLine(new Line("", false, List.of(new Run(null, image.clone(), (width - displayWidth) / 2, displayWidth, displayHeight, false)), slots));
+			afterPage = true;
+			return;
+		}
 		int displayHeight = small ? Math.min(h, lineHeight) : 0;
 		int displayWidth = small ? Math.max(1, Math.round(w * (displayHeight / (float) h))) : 0;
 		layoutAtom(new Atom(null, image.clone(), displayWidth, displayHeight, !small, false, 1));

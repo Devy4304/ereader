@@ -3,7 +3,7 @@
 	"id": "ereader",
 	"version": "${version}",
 	"name": "Minecraft Ereader",
-	"description": "This is an example description! Tell everyone what your mod is about!",
+	"description": "Read local EPUB and text files on an in-world e-reader.",
 	"authors": [
 		"Me!"
 	],

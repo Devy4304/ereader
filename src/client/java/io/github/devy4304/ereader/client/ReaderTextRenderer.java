@@ -142,7 +142,7 @@ public final class ReaderTextRenderer implements SpecialModelRenderer<ReaderText
 	}
 
 	private static void submitInlineImage(ReaderImageCache.Image image, ReaderLayout.Run run, float extra, int y, int lineHeight, PoseStack pose, SubmitNodeCollector collector, int light) {
-		float x = run.x() + extra, top = y + lineHeight - run.height(), w = run.width(), h = run.height();
+		float x = run.x() + extra, top = y + Math.max(0, lineHeight - run.height()), w = run.width(), h = run.height();
 		collector.submitCustomGeometry(pose, RenderTypes.entityTranslucent(image.id()), (p, vertices) -> {
 			vertex(vertices, p, x, top, 0, 0, light);
 			vertex(vertices, p, x, top + h, 0, 1, light);

@@ -3,7 +3,11 @@
 	"package": "io.github.devy4304.ereader.client.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"client": [
-		"ExampleClientMixin"
+		"ExampleClientMixin",
+		"SpecialModelRenderersAccessor",
+		"ItemInHandRendererMixin",
+		"RaisedReaderHandsMixin",
+		"MinecraftFontPackMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

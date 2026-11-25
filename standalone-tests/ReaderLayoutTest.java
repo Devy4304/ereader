@@ -49,6 +49,17 @@ public class ReaderLayoutTest {
 		ReaderLayout unknown = new ReaderLayout(8, 2, String::length);
 		unknown.addInlineImage(new byte[]{1}, 2);
 		check(unknown.finish().get(0).image() != null);
+		ReaderLayout header = new ReaderLayout(100, 10, String::length);
+		header.addInlineImage(png(400, 80), 10);
+		header.addInlineText("\nChapter text");
+		var headerPages = header.finish();
+		check(headerPages.size() == 1 && headerPages.get(0).image() == null);
+		check(headerPages.get(0).lines().get(0).runs().get(0).width() == 100);
+		check(headerPages.get(0).lines().get(0).slots() == 2);
+		check(headerPages.get(0).lines().get(1).text().equals("Chapter text"));
+		ReaderLayout portrait = new ReaderLayout(100, 10, String::length);
+		portrait.addInlineImage(png(200, 300), 10);
+		check(portrait.finish().get(0).image() != null);
 		ReaderLayout anchors = new ReaderLayout(20, 1, String::length);
 		check(anchors.insertionPage() == 0);
 		anchors.addInlineText("first\n");
