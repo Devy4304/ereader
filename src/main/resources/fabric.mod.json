@@ -1,0 +1,38 @@
+{
+	"schemaVersion": 1,
+	"id": "ereader",
+	"version": "${version}",
+	"name": "Minecraft Ereader",
+	"description": "This is an example description! Tell everyone what your mod is about!",
+	"authors": [
+		"Me!"
+	],
+	"contact": {
+		"homepage": "https://fabricmc.net/",
+		"sources": "https://github.com/FabricMC/fabric-example-mod"
+	},
+	"license": "All-Rights-Reserved",
+	"icon": "assets/ereader/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"io.github.devy4304.ereader.MinecraftEreader"
+		],
+		"client": [
+			"io.github.devy4304.ereader.client.MinecraftEreaderClient"
+		]
+	},
+	"mixins": [
+		"ereader.mixins.json",
+		{
+			"config": "ereader.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.2",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

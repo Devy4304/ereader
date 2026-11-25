@@ -1,0 +1,15 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_battery": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": { "items": [{ "items": "ereader:battery" }] }
+    },
+    "has_the_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": { "recipe": "ereader:ereader" }
+    }
+  },
+  "requirements": [["has_battery", "has_the_recipe"]],
+  "rewards": { "recipes": ["ereader:ereader"] }
+}

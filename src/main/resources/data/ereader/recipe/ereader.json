@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": ["IGI", "IPI", "IBI"],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "G": "minecraft:glass_pane",
+    "P": "minecraft:paper",
+    "B": "ereader:battery"
+  },
+  "result": { "id": "ereader:ereader", "count": 1 }
+}

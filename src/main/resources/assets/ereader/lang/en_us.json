@@ -1,0 +1,17 @@
+{
+  "item.ereader.ereader": "E-reader",
+  "item.ereader.battery": "Battery",
+  "key.category.ereader.reader": "E-reader",
+  "key.ereader.next": "Next page",
+  "key.ereader.previous": "Previous page",
+  "key.ereader.light": "Toggle frontlight",
+  "key.ereader.reload": "Open library",
+  "screen.ereader.library": "E-reader Library",
+  "screen.ereader.empty": "No .txt or .epub books in the ereader folder.",
+  "screen.ereader.folder_error": "Could not open the ereader folder.",
+  "screen.ereader.load_error": "Could not load book: %s",
+  "screen.ereader.previous": "Previous",
+  "screen.ereader.next": "Next",
+  "screen.ereader.page": "Page %s / %s",
+  "screen.ereader.refresh": "Refresh"
+}

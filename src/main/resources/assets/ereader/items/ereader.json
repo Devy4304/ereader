@@ -1,0 +1,9 @@
+{
+  "model": {
+    "type": "minecraft:composite",
+    "models": [
+      { "type": "minecraft:model", "model": "ereader:item/ereader" },
+      { "type": "minecraft:special", "base": "ereader:item/ereader", "model": { "type": "ereader:reader_text" } }
+    ]
+  }
+}

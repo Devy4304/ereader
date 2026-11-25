@@ -1,0 +1,14 @@
+allprojects {
+	afterEvaluate { project ->
+		def compileImageRegression = tasks.register('compileImageRegression', JavaCompile) {
+			source = files('standalone-tests/ReaderImageDecodeRegressionTest.java')
+			classpath = sourceSets.client.runtimeClasspath
+			destinationDirectory = layout.buildDirectory.dir('image-regression')
+		}
+		tasks.register('runImageRegression', JavaExec) {
+			dependsOn compileImageRegression
+			classpath = files(compileImageRegression.flatMap { it.destinationDirectory }) + sourceSets.client.runtimeClasspath
+			mainClass = 'io.github.devy4304.ereader.client.ReaderImageDecodeRegressionTest'
+		}
+	}
+}

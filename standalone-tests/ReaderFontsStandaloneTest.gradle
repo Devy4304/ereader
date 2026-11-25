@@ -1,0 +1,14 @@
+allprojects {
+	afterEvaluate { project ->
+		def compileFontTest = tasks.register('compileFontTest', JavaCompile) {
+			source = files('standalone-tests/ReaderFontsStandaloneTest.java')
+			classpath = sourceSets.client.runtimeClasspath
+			destinationDirectory = layout.buildDirectory.dir('font-test-classes')
+		}
+		tasks.register('runFontTest', JavaExec) {
+			dependsOn compileFontTest
+			classpath = files(compileFontTest.flatMap { it.destinationDirectory }) + sourceSets.client.runtimeClasspath
+			mainClass = 'io.github.devy4304.ereader.client.ReaderFontsStandaloneTest'
+		}
+	}
+}
