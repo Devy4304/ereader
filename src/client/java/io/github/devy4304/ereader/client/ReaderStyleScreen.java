@@ -9,6 +9,8 @@ import net.minecraft.network.chat.Component;
 
 import java.io.IOException;
 import java.util.List;
+import java.util.function.IntConsumer;
+import java.util.function.IntSupplier;
 
 public class ReaderStyleScreen extends Screen {
 	private final Screen parent;
@@ -24,14 +26,16 @@ public class ReaderStyleScreen extends Screen {
 	@Override
 	public void added() {
 		super.added();
-		refreshFonts();
+		fonts = ReaderFonts.loadedFonts();
+		status = fonts.isEmpty() ? "Add .ttf files to ereader/fonts and refresh" : "";
+		rebuildWidgets();
 	}
 
 	@Override
 	protected void init() {
 		int buttonWidth = Math.min(200, width - 20);
 		int x = (width - buttonWidth) / 2;
-		int y = height / 2 - 60;
+		int y = height / 2 - 84;
 		Button fontButton = addRenderableWidget(Button.builder(Component.literal("Font: " + (ReaderStyle.fontFile().isEmpty() ? "Default" : ReaderStyle.fontFile())), button -> {
 			int index = -1;
 			for (int i = 0; i < fonts.size(); i++) if (fonts.get(i).name().equals(ReaderStyle.fontFile())) index = i;
@@ -65,17 +69,34 @@ public class ReaderStyleScreen extends Screen {
 			ReaderState.styleChanged();
 			rebuildWidgets();
 		}).bounds(x, y + 48, buttonWidth, 20).build());
+		addRenderableWidget(percentSlider(x, y + 72, buttonWidth, "Brightness", ReaderStyle::brightness, ReaderStyle::setBrightness));
+		addRenderableWidget(percentSlider(x, y + 96, buttonWidth, "Warmth", ReaderStyle::warmth, ReaderStyle::setWarmth));
 		Button refresh = addRenderableWidget(Button.builder(Component.literal("Refresh fonts"), button -> refreshFonts())
-				.bounds(x, y + 72, buttonWidth, 20).build());
+				.bounds(x, y + 120, buttonWidth, 20).build());
 		refresh.active = !loading;
 		addRenderableWidget(Button.builder(Component.literal("Done"), button -> onClose())
-				.bounds(x, y + 96, buttonWidth, 20).build());
+				.bounds(x, y + 144, buttonWidth, 20).build());
+	}
+
+	private AbstractSliderButton percentSlider(int x, int y, int width, String label, IntSupplier getter, IntConsumer setter) {
+		return new AbstractSliderButton(x, y, width, 20, Component.literal(label + ": " + getter.getAsInt() + "%"), getter.getAsInt() / 100.0) {
+			@Override
+			protected void updateMessage() {
+				setMessage(Component.literal(label + ": " + (int) Math.round(value * 100) + "%"));
+			}
+
+			@Override
+			protected void applyValue() {
+				int selected = (int) Math.round(value * 100);
+				if (selected != getter.getAsInt()) setter.accept(selected);
+			}
+		};
 	}
 
 	private void refreshFonts() {
 		if (loading) return;
 		try {
-			List<ReaderFonts.FontFile> found = ReaderFonts.discover(minecraft.gameDirectory.toPath());
+			ReaderFonts.discover(minecraft.gameDirectory.toPath());
 			loading = true;
 			status = "Loading fonts...";
 			rebuildWidgets();
@@ -85,7 +106,7 @@ public class ReaderStyleScreen extends Screen {
 					MinecraftEreader.LOGGER.warn("Could not reload reader fonts", error);
 					status = "Font reload failed";
 				} else {
-					fonts = found;
+					fonts = ReaderFonts.loadedFonts();
 					if (!ReaderStyle.fontFile().isEmpty() && fonts.stream().noneMatch(f -> f.name().equals(ReaderStyle.fontFile()))) ReaderStyle.setFontFile("");
 					ReaderState.styleChanged();
 					status = fonts.isEmpty() ? "Add .ttf files to ereader/fonts" : "";

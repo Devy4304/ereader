@@ -18,6 +18,8 @@ public final class ReaderStyle {
 	private static String fontFile = "";
 	private static int fontSize = ReaderFontSize.DEFAULT;
 	private static boolean justified = true;
+	private static int brightness = 100;
+	private static int warmth = 0;
 	private static boolean loaded;
 
 	private ReaderStyle() {
@@ -36,6 +38,16 @@ public final class ReaderStyle {
 	public static boolean justified() {
 		load();
 		return justified;
+	}
+
+	public static int brightness() {
+		load();
+		return brightness;
+	}
+
+	public static int warmth() {
+		load();
+		return warmth;
 	}
 
 	public static int width() {
@@ -82,6 +94,30 @@ public final class ReaderStyle {
 		save();
 	}
 
+	public static void setBrightness(int value) {
+		load();
+		brightness = clampPercent(value);
+		save();
+	}
+
+	public static void setWarmth(int value) {
+		load();
+		warmth = clampPercent(value);
+		save();
+	}
+
+	private static int clampPercent(int value) {
+		return Math.max(0, Math.min(100, value));
+	}
+
+	private static int parsePercent(String value, int fallback) {
+		try {
+			return clampPercent(Integer.parseInt(value));
+		} catch (NumberFormatException e) {
+			return fallback;
+		}
+	}
+
 	private static Path file() {
 		return Minecraft.getInstance().gameDirectory.toPath().resolve("ereader").resolve("style.properties");
 	}
@@ -100,6 +136,8 @@ public final class ReaderStyle {
 			fontSize = ReaderFontSize.parse(properties.getProperty("fontSize", "MEDIUM"));
 			String value = properties.getProperty("justified", "true");
 			if (value.equalsIgnoreCase("true") || value.equalsIgnoreCase("false")) justified = Boolean.parseBoolean(value);
+			brightness = parsePercent(properties.getProperty("brightness", "100"), 100);
+			warmth = parsePercent(properties.getProperty("warmth", "0"), 0);
 		} catch (IOException | IllegalArgumentException | SecurityException e) {
 			MinecraftEreader.LOGGER.warn("Could not load reader style", e);
 		}
@@ -110,6 +148,8 @@ public final class ReaderStyle {
 		properties.setProperty("fontFile", fontFile);
 		properties.setProperty("fontSize", Integer.toString(fontSize));
 		properties.setProperty("justified", Boolean.toString(justified));
+		properties.setProperty("brightness", Integer.toString(brightness));
+		properties.setProperty("warmth", Integer.toString(warmth));
 		try {
 			Path file = file();
 			Files.createDirectories(file.getParent());

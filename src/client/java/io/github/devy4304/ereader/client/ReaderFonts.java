@@ -38,11 +38,16 @@ import java.util.concurrent.CompletableFuture;
 public final class ReaderFonts {
 	private static final String NAMESPACE = "ereader";
 	private static final String PREFIX = "custom_fonts/";
+	private static volatile List<FontFile> loadedFonts = List.of();
 
 	private ReaderFonts() {
 	}
 
 	public record FontFile(String name, Identifier id) {
+	}
+
+	public static List<FontFile> loadedFonts() {
+		return loadedFonts;
 	}
 
 	public static Path directory(Path gameDirectory) {
@@ -87,7 +92,9 @@ public final class ReaderFonts {
 
 				@Override
 				public PackResources openFull(PackLocationInfo info, Pack.Metadata metadata) {
-					return new FontPack(info, root);
+					FontPack pack = new FontPack(info, root);
+					loadedFonts = pack.fonts;
+					return pack;
 				}
 			};
 			consumer.accept(new Pack(location, supplier,
@@ -99,11 +106,13 @@ public final class ReaderFonts {
 	private static final class FontPack implements PackResources {
 		private final PackLocationInfo location;
 		private final Map<Identifier, IoSupplier<InputStream>> resources = new TreeMap<>(Comparator.comparing(Identifier::toString));
+		private List<FontFile> fonts = List.of();
 
 		private FontPack(PackLocationInfo location, Path gameDirectory) {
 			this.location = location;
 			try {
-				for (FontFile font : discover(gameDirectory)) {
+				fonts = discover(gameDirectory);
+				for (FontFile font : fonts) {
 					Path file = directory(gameDirectory).resolve(font.name());
 					addFont(font.id(), () -> Files.newInputStream(file));
 				}

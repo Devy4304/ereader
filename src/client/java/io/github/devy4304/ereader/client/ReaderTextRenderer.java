@@ -38,11 +38,14 @@ public final class ReaderTextRenderer implements SpecialModelRenderer<ReaderText
 	@Override
 	public void submit(Text text, PoseStack pose, SubmitNodeCollector collector, int light, int overlay, boolean foil, int outlineColor) {
 		ReaderFrontlightRenderer.submit(text.frontlight(), pose, collector);
+		int contentLight = text.frontlight() ? ReaderLightSettings.light(light, ReaderStyle.brightness()) : light;
+		int imageColor = text.frontlight() ? ReaderLightSettings.tint(ReaderStyle.brightness(), ReaderStyle.warmth()) : 0xFFFFFFFF;
+		int textColor = text.frontlight() ? ReaderLightSettings.textColor(ReaderStyle.brightness(), ReaderStyle.warmth()) : 0xFF202020;
 		Font font = Minecraft.getInstance().font;
 		if (text.image() != null) {
 			ReaderImageCache.Image image = ReaderImageCache.get(text.image());
 			if (image != null) {
-				submitImage(image, pose, collector, text.frontlight() ? 0xF000F0 : light);
+				submitImage(image, pose, collector, contentLight, imageColor);
 			}
 			return;
 		}
@@ -73,13 +76,13 @@ public final class ReaderTextRenderer implements SpecialModelRenderer<ReaderText
 					Style runStyle = style.withItalic(run.italic());
 					if (run.image() != null) {
 						ReaderImageCache.Image image = ReaderImageCache.get(run.image());
-						if (image != null) submitInlineImage(image, run, extra, lineY, lineHeight, pose, collector, text.frontlight() ? 0xF000F0 : light);
+						if (image != null) submitInlineImage(image, run, extra, lineY, lineHeight, pose, collector, contentLight, imageColor);
 					} else if (spacing.word() == 0 && spacing.letter() == 0) {
 						pose.pushPose();
 						pose.translate(run.x(), lineY, 0);
 						pose.scale(run.scale(), run.scale(), 1);
 						collector.submitText(pose, 0, 0, FormattedCharSequence.forward(run.text(), runStyle), false,
-								Font.DisplayMode.NORMAL, text.frontlight() ? 0xF000F0 : light, 0xFF202020, 0, outlineColor);
+								Font.DisplayMode.NORMAL, contentLight, textColor, 0, outlineColor);
 						pose.popPose();
 					} else {
 						float runExtra = 0;
@@ -89,7 +92,7 @@ public final class ReaderTextRenderer implements SpecialModelRenderer<ReaderText
 							float x = run.x() + extra + runExtra + ReaderLayout.prefixWidth(run.text(), offset,
 									prefix -> font.width(Component.literal(prefix).setStyle(runStyle)));
 							collector.submitText(pose, x, lineY, FormattedCharSequence.forward(character, runStyle), false,
-									Font.DisplayMode.NORMAL, text.frontlight() ? 0xF000F0 : light, 0xFF202020, 0, outlineColor);
+									Font.DisplayMode.NORMAL, contentLight, textColor, 0, outlineColor);
 							float added = cp == ' ' ? spacing.word() : --remainingLetters > 0 ? spacing.letter() : 0;
 							runExtra += added;
 							offset += Character.charCount(cp);
@@ -102,7 +105,7 @@ public final class ReaderTextRenderer implements SpecialModelRenderer<ReaderText
 			if (spacing.word() == 0 && spacing.letter() == 0) {
 				collector.submitText(pose, 0, lineY,
 						FormattedCharSequence.forward(line, style), false,
-						Font.DisplayMode.NORMAL, text.frontlight() ? 0xF000F0 : light, 0xFF202020, 0, outlineColor);
+						Font.DisplayMode.NORMAL, contentLight, textColor, 0, outlineColor);
 				continue;
 			}
 			float extra = 0;
@@ -114,7 +117,7 @@ public final class ReaderTextRenderer implements SpecialModelRenderer<ReaderText
 						prefix -> font.width(Component.literal(prefix).setStyle(style)));
 				collector.submitText(pose, x, lineY,
 						FormattedCharSequence.forward(character, style), false,
-						Font.DisplayMode.NORMAL, text.frontlight() ? 0xF000F0 : light, 0xFF202020, 0, outlineColor);
+						Font.DisplayMode.NORMAL, contentLight, textColor, 0, outlineColor);
 				if (cp == ' ') extra += spacing.word();
 				else if (--remainingLetters > 0) extra += spacing.letter();
 				offset += Character.charCount(cp);
@@ -123,7 +126,7 @@ public final class ReaderTextRenderer implements SpecialModelRenderer<ReaderText
 		pose.popPose();
 	}
 
-	private static void submitImage(ReaderImageCache.Image image, PoseStack pose, SubmitNodeCollector collector, int light) {
+	private static void submitImage(ReaderImageCache.Image image, PoseStack pose, SubmitNodeCollector collector, int light, int color) {
 		float width = 9.0f / 16;
 		float height = 11.0f / 16;
 		float scale = Math.min(width / image.width(), height / image.height());
@@ -133,26 +136,26 @@ public final class ReaderTextRenderer implements SpecialModelRenderer<ReaderText
 		pose.translate(12.5f / 16 - (width - w) / 2, 13.5f / 16 - (height - h) / 2, 6.89f / 16);
 		pose.scale(-1, -1, 1);
 		collector.submitCustomGeometry(pose, RenderTypes.entityTranslucent(image.id()), (p, vertices) -> {
-			vertex(vertices, p, 0, 0, 0, 0, light);
-			vertex(vertices, p, 0, h, 0, 1, light);
-			vertex(vertices, p, w, h, 1, 1, light);
-			vertex(vertices, p, w, 0, 1, 0, light);
+			vertex(vertices, p, 0, 0, 0, 0, light, color);
+			vertex(vertices, p, 0, h, 0, 1, light, color);
+			vertex(vertices, p, w, h, 1, 1, light, color);
+			vertex(vertices, p, w, 0, 1, 0, light, color);
 		});
 		pose.popPose();
 	}
 
-	private static void submitInlineImage(ReaderImageCache.Image image, ReaderLayout.Run run, float extra, int y, int lineHeight, PoseStack pose, SubmitNodeCollector collector, int light) {
+	private static void submitInlineImage(ReaderImageCache.Image image, ReaderLayout.Run run, float extra, int y, int lineHeight, PoseStack pose, SubmitNodeCollector collector, int light, int color) {
 		float x = run.x() + extra, top = y + Math.max(0, lineHeight - run.height()), w = run.width(), h = run.height();
 		collector.submitCustomGeometry(pose, RenderTypes.entityTranslucent(image.id()), (p, vertices) -> {
-			vertex(vertices, p, x, top, 0, 0, light);
-			vertex(vertices, p, x, top + h, 0, 1, light);
-			vertex(vertices, p, x + w, top + h, 1, 1, light);
-			vertex(vertices, p, x + w, top, 1, 0, light);
+			vertex(vertices, p, x, top, 0, 0, light, color);
+			vertex(vertices, p, x, top + h, 0, 1, light, color);
+			vertex(vertices, p, x + w, top + h, 1, 1, light, color);
+			vertex(vertices, p, x + w, top, 1, 0, light, color);
 		});
 	}
 
-	private static void vertex(VertexConsumer vertices, PoseStack.Pose pose, float x, float y, float u, float v, int light) {
-		vertices.addVertex(pose, x, y, 0).setColor(0xFFFFFFFF).setUv(u, v)
+	private static void vertex(VertexConsumer vertices, PoseStack.Pose pose, float x, float y, float u, float v, int light, int color) {
+		vertices.addVertex(pose, x, y, 0).setColor(color).setUv(u, v)
 				.setOverlay(OverlayTexture.NO_OVERLAY).setLight(light).setNormal(pose, 0, 0, -1);
 	}
 

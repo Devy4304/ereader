@@ -14,17 +14,18 @@ final class ReaderFrontlightRenderer {
 	}
 
 	static void submit(boolean frontlight, PoseStack pose, SubmitNodeCollector collector) {
-		if (!frontlight) return;
+		if (!frontlight || ReaderStyle.brightness() == 0) return;
+		int color = ReaderLightSettings.screenColor(ReaderStyle.brightness(), ReaderStyle.warmth());
 		collector.submitCustomGeometry(pose, RenderTypes.entityTranslucent(SCREEN), (p, vertices) -> {
-			vertex(vertices, p, 13, 14, 0, 0);
-			vertex(vertices, p, 13, 2, 0, 1);
-			vertex(vertices, p, 3, 2, 1, 1);
-			vertex(vertices, p, 3, 14, 1, 0);
+			vertex(vertices, p, 13, 14, 0, 0, color);
+			vertex(vertices, p, 13, 2, 0, 1, color);
+			vertex(vertices, p, 3, 2, 1, 1, color);
+			vertex(vertices, p, 3, 14, 1, 0, color);
 		});
 	}
 
-	private static void vertex(VertexConsumer vertices, PoseStack.Pose pose, float x, float y, float u, float v) {
-		vertices.addVertex(pose, x / 16, y / 16, 6.895f / 16).setColor(0xFFFFFFFF).setUv(u, v)
+	private static void vertex(VertexConsumer vertices, PoseStack.Pose pose, float x, float y, float u, float v, int color) {
+		vertices.addVertex(pose, x / 16, y / 16, 6.895f / 16).setColor(color).setUv(u, v)
 				.setOverlay(OverlayTexture.NO_OVERLAY).setLight(0xF000F0).setNormal(pose, 0, 0, -1);
 	}
 }

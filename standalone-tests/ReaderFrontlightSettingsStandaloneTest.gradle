@@ -1,0 +1,14 @@
+allprojects {
+	afterEvaluate { project ->
+		def compileFrontlightSettingsTest = tasks.register('compileFrontlightSettingsTest', JavaCompile) {
+			source = files('standalone-tests/ReaderFrontlightSettingsStandaloneTest.java')
+			classpath = sourceSets.client.runtimeClasspath
+			destinationDirectory = layout.buildDirectory.dir('frontlight-settings-test-classes')
+		}
+		tasks.register('runFrontlightSettingsTest', JavaExec) {
+			dependsOn compileFrontlightSettingsTest
+			classpath = files(compileFrontlightSettingsTest.flatMap { it.destinationDirectory }) + sourceSets.client.runtimeClasspath
+			mainClass = 'io.github.devy4304.ereader.client.ReaderFrontlightSettingsStandaloneTest'
+		}
+	}
+}
