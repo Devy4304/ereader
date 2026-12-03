@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="120" viewBox="0 0 1200 120" role="img" aria-labelledby="title">
+  <title id="title">Features</title>
+  <rect width="1200" height="120" rx="12" fill="#202b2a"/>
+  <path d="M0 112h1200" stroke="#a67b52" stroke-width="4"/>
+  <circle cx="1090" cy="60" r="48" fill="#2c3d39"/>
+  <rect x="1067" y="22" width="46" height="72" rx="5" fill="#111a19" stroke="#718d7e" stroke-width="2"/>
+  <rect x="1073" y="29" width="34" height="49" fill="#e5e2c9"/>
+  <path d="M1078 39h24m-24 7h20m-20 7h24m-24 7h18m-18 7h22" stroke="#929784" stroke-width="2"/>
+  <circle cx="1090" cy="86" r="2" fill="#b9aa83"/>
+  <text x="48" y="73" fill="#e9e9d8" font-family="Georgia, serif" font-size="36">Features</text>
+</svg>

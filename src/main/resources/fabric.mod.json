@@ -7,7 +7,7 @@
 	"authors": [
 		"Devy4304"
 	],
-	"license": "CC0",
+	"license": "CC0-1.0",
 	"icon": "assets/ereader/icon.png",
 	"environment": "*",
 	"entrypoints": {

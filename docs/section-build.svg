@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="120" viewBox="0 0 1200 120" role="img" aria-labelledby="title">
+  <title id="title">Building from source</title>
+  <rect width="1200" height="120" rx="12" fill="#202b2a"/>
+  <path d="M0 112h1200" stroke="#a67b52" stroke-width="4"/>
+  <circle cx="1090" cy="60" r="48" fill="#2c3d39"/>
+  <rect x="1057" y="34" width="66" height="52" rx="5" fill="#111a19" stroke="#718d7e" stroke-width="2"/>
+  <path d="m1068 47 10 10-10 10m16 2h24" fill="none" stroke="#e5e2c9" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="48" y="73" fill="#e9e9d8" font-family="Georgia, serif" font-size="36">Building from source</text>
+</svg>

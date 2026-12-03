@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="280" viewBox="0 0 1200 280" role="img" aria-labelledby="title desc">
+  <title id="title">A little more room for stories</title>
+  <desc id="desc">A stylized e-reader beside a stack of books on a warm, dark background.</desc>
+  <rect width="1200" height="280" rx="18" fill="#202b2a"/>
+  <circle cx="1000" cy="140" r="116" fill="#2c3d39"/>
+  <path d="M0 235h1200v45H0z" fill="#1a2423"/>
+  <text x="72" y="105" fill="#e9e9d8" font-family="Georgia, serif" font-size="36">A little more room</text>
+  <text x="72" y="153" fill="#e9e9d8" font-family="Georgia, serif" font-size="36">for stories.</text>
+  <text x="74" y="192" fill="#b6c7b5" font-family="sans-serif" font-size="16" letter-spacing="3">READ AT YOUR OWN PACE</text>
+  <g transform="translate(705 46)">
+    <rect x="0" y="0" width="150" height="190" rx="12" fill="#111a19" stroke="#71827b" stroke-width="3"/>
+    <rect x="13" y="14" width="124" height="151" rx="2" fill="#e5e2c9"/>
+    <path d="M29 40h70M29 51h92M29 62h87M29 73h91M29 84h72M29 105h91M29 116h85M29 127h91M29 138h63" stroke="#929784" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="75" cy="177" r="3" fill="#86958c"/>
+  </g>
+  <g transform="translate(876 162)">
+    <rect x="0" y="48" width="145" height="20" rx="3" fill="#a67b52"/>
+    <rect x="8" y="52" width="126" height="12" fill="#e5dfc5"/>
+    <rect x="12" y="25" width="132" height="20" rx="3" fill="#718d7e"/>
+    <rect x="20" y="29" width="113" height="12" fill="#e5dfc5"/>
+    <rect x="-2" y="2" width="137" height="20" rx="3" fill="#b9aa83"/>
+    <rect x="6" y="6" width="118" height="12" fill="#e5dfc5"/>
+  </g>
+</svg>

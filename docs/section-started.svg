@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="120" viewBox="0 0 1200 120" role="img" aria-labelledby="title">
+  <title id="title">Getting started</title>
+  <rect width="1200" height="120" rx="12" fill="#202b2a"/>
+  <path d="M0 112h1200" stroke="#a67b52" stroke-width="4"/>
+  <circle cx="1090" cy="60" r="48" fill="#2c3d39"/>
+  <circle cx="1090" cy="60" r="29" fill="none" stroke="#e5e2c9" stroke-width="3"/>
+  <path d="m1104 43-9 22-20 11 9-22z" fill="#b9aa83" stroke="#e5e2c9" stroke-width="2" stroke-linejoin="round"/>
+  <circle cx="1090" cy="60" r="3" fill="#202b2a"/>
+  <text x="48" y="73" fill="#e9e9d8" font-family="Georgia, serif" font-size="36">Getting started</text>
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="120" viewBox="0 0 1200 120" role="img" aria-labelledby="title">
+  <title id="title">Library and reading style</title>
+  <rect width="1200" height="120" rx="12" fill="#202b2a"/>
+  <path d="M0 112h1200" stroke="#a67b52" stroke-width="4"/>
+  <circle cx="1090" cy="60" r="48" fill="#2c3d39"/>
+  <path d="M1057 37c12-5 23-3 33 4 10-7 21-9 33-4v40c-12-5-23-3-33 4-10-7-21-9-33-4z" fill="#e5e2c9"/>
+  <path d="M1090 41v40m-27-35c8-2 14-1 20 2m-20 7c8-2 14-1 20 2m14-9c6-3 12-4 20-2m-20 11c6-3 12-4 20-2" fill="none" stroke="#718d7e" stroke-width="2"/>
+  <text x="48" y="73" fill="#e9e9d8" font-family="Georgia, serif" font-size="36">Library and reading style</text>
+</svg>

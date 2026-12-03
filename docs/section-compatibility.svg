@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="120" viewBox="0 0 1200 120" role="img" aria-labelledby="title">
+  <title id="title">Format support and limitations</title>
+  <rect width="1200" height="120" rx="12" fill="#202b2a"/>
+  <path d="M0 112h1200" stroke="#a67b52" stroke-width="4"/>
+  <circle cx="1090" cy="60" r="48" fill="#2c3d39"/>
+  <path d="M1067 25h34l13 13v57h-47z" fill="#e5e2c9"/>
+  <path d="M1101 25v14h13m-39 13h30m-30 9h30m-30 9h22m-22 9h27" fill="none" stroke="#718d7e" stroke-width="3" stroke-linejoin="round"/>
+  <text x="48" y="73" fill="#e9e9d8" font-family="Georgia, serif" font-size="36">Format support and limitations</text>
+</svg>

@@ -1,25 +1,111 @@
-# Minecraft Ereader
+<div align="center">
+  <img src="src/main/resources/assets/ereader/icon.png" alt="Minecraft Ereader icon" width="96">
+  <h1>Minecraft Ereader</h1>
+  <p><strong>Your library, wherever your adventure takes you.</strong></p>
+  <p>Read your own EPUB and text files on a handheld reader, right inside Minecraft.</p>
+  <p><strong>Minecraft 26.2</strong> · <strong>Fabric</strong> · <strong>CC0 1.0</strong></p>
+  <p><a href="#getting-started">Get started</a> · <a href="#controls">Controls</a> · <a href="#library-and-reading-style">Customize</a> · <a href="#format-support-and-limitations">Compatibility</a></p>
+</div>
 
-## Reading
+![Illustration of an e-reader and a stack of books](docs/reader-banner.svg)
 
-Install the mod and Fabric API on the client and server. Craft a battery with iron ingots above and below a copper ingot and redstone on either side. Craft the reader with iron ingots in the left and right columns, a glass pane at the top center, paper in the center, and a battery at the bottom center. The reader and battery are also available in the creative Tools & Utilities and Ingredients tabs, respectively. Put UTF-8 `.txt` and `.epub` files in the `ereader` folder in the Minecraft game directory (for a development run, `run\ereader`). Hold the reader and press `R` to open the library, then select a book. Use Refresh to discover newly added files.
+Raise your reader in first person, turn pages as you explore, and adjust the frontlight and typography to suit your surroundings. Text appears on the 3D item itself—not just in a menu.
 
-Right-click while holding the reader to raise or lower it in first person. Use `[` and `]` to turn pages and `L` to toggle the frontlight. The keys can be changed in Controls. Reading positions are saved per book in `ereader/positions.properties` in the game directory and restored when reopening a book. The selected book and light are client-local and shared by all readers; the light is not saved. Use Style in the library to choose font, size and justification; positions after changing style are approximate. Small embedded raster images can appear inline; larger images use their own page. Image sizing is based on intrinsic dimensions rather than EPUB CSS. EPUB typography supports italics, relative font sizes and paragraph spacing from inline styles and a subset of embedded or linked CSS. Other CSS, embedded book fonts, DRM, external resources, SVG images, and documents requiring XML doctypes or DTD entities are not supported. Italics use Minecraft's synthetic slant, not a separate italic font file. The frontlight brightens the screen and content but does not illuminate the world.
+## ![Features](docs/section-features.svg)
 
-Use the library's Reading Style menu to adjust frontlight brightness and warmth. These settings are saved; they apply only while the frontlight is on. At zero brightness the reader uses ambient light. Shader packs can change the appearance, and the screen may still darken depending on viewing direction.
+- **An in-world reader:** hold the reader in either hand and raise it for a closer view.
+- **Your own library:** open local `.epub` and UTF-8 `.txt` files and navigate EPUB chapters from the table of contents.
+- **Reading that feels like reading:** embedded raster images, inline symbols, italics, paragraph spacing, and supported relative font sizes.
+- **Make it yours:** choose a font, adjust text size and justification, and customize frontlight brightness and warmth.
+- **Pick up where you left off:** reading positions are saved per book, and closing a book returns the reader to a customizable sleep screen.
+- **Survival-ready:** craft a battery and an e-reader, or find both in the creative inventory.
 
-Open the library and choose Contents to navigate the current EPUB's table of contents. Selecting a chapter closes the menu and saves the new reading position. Text files and EPUBs without a usable table of contents show an empty list.
+## ![Requirements and installation](docs/section-installation.svg)
 
-Choose Close Book in the library to return to the sleep screen; reopening the book restores its saved page. To customize the sleep screen, put a PNG image at `ereader/screensaver.png` in the game directory (for an IDE run, `run\ereader\screensaver.png`). The image is fitted above the library prompt and displayed in grayscale. Changes are detected while the game is running; missing or invalid images use the built-in artwork.
+- Minecraft **26.2**
+- Fabric Loader **0.20.1 or newer**
+- **Fabric API**
+- Java **25 or newer**
 
-To use custom TrueType fonts, put `.ttf` files in `ereader/fonts` in the game directory (for an IDE run, `run\ereader\fonts`). Open the library's Reading Style menu and cycle the Font button to choose one. Use Refresh fonts after adding or replacing files while the game is running. Fonts such as Bookerly are not included; use legally obtained font files.
+Install the mod and Fabric API in your Minecraft instance's `mods` folder. For multiplayer, install them on both the server and participating clients. The mod also works in singleplayer.
 
-For safety, EPUBs are limited to 1,024 spine items, 32 MiB of expanded spine content, 250,000 content nodes, and XML nesting depth 128, in addition to archive size limits. Images exceeding 4,096 pixels on either side or 16 million pixels are not displayed. Large or complex books may still take time and memory to load; use trusted files. Saved page numbers for other books may point to a different passage after changing reading style.
+Books are read from each player's local files; they are not transferred by the server.
 
-## Building
+<a name="getting-started"></a>
+## ![Getting started](docs/section-started.svg)
 
-Use Java 25 and run `gradlew.bat build` on Windows.
+1. Obtain an e-reader by crafting one or taking one from the creative **Tools & Utilities** tab.
+2. Put `.epub` or UTF-8 `.txt` files in the `ereader` folder inside your Minecraft game directory. Create the folder if needed. For an IDE development launch, this is usually `run/ereader`.
+3. Hold the reader and press **R** to open the library, then select a book. Use **Refresh** to find files added while the library is open.
+4. Right-click to raise the reader and start reading.
 
-## License
+### Controls
 
-This template is available under the CC0 license. Feel free to learn from it and incorporate it in your own projects.
+| Default | Action |
+| --- | --- |
+| Right-click | Raise or lower the reader |
+| `R` | Open the library |
+| `[` / `]` | Previous / next page |
+| `L` | Toggle the frontlight |
+
+Keyboard bindings can be changed in Minecraft's Controls settings. The raised main-hand reader is centered; the offhand reader stays to the side.
+
+### Crafting
+
+Craft a **battery** from iron ingots, a copper ingot and redstone dust:
+
+| | | |
+| --- | --- | --- |
+| | <img src="docs/items/iron_ingot.png" alt="Iron ingot" title="Iron ingot" width="40"> | |
+| <img src="docs/items/redstone.png" alt="Redstone dust" title="Redstone dust" width="40"> | <img src="docs/items/copper_ingot.png" alt="Copper ingot" title="Copper ingot" width="40"> | <img src="docs/items/redstone.png" alt="Redstone dust" title="Redstone dust" width="40"> |
+| | <img src="docs/items/iron_ingot.png" alt="Iron ingot" title="Iron ingot" width="40"> | |
+
+Then craft the **e-reader**:
+
+| | | |
+| --- | --- | --- |
+| <img src="docs/items/iron_ingot.png" alt="Iron ingot" title="Iron ingot" width="40"> | <img src="docs/items/glass_pane.png" alt="Glass pane" title="Glass pane" width="40"> | <img src="docs/items/iron_ingot.png" alt="Iron ingot" title="Iron ingot" width="40"> |
+| <img src="docs/items/iron_ingot.png" alt="Iron ingot" title="Iron ingot" width="40"> | <img src="docs/items/paper.png" alt="Paper" title="Paper" width="40"> | <img src="docs/items/iron_ingot.png" alt="Iron ingot" title="Iron ingot" width="40"> |
+| <img src="docs/items/iron_ingot.png" alt="Iron ingot" title="Iron ingot" width="40"> | <img src="docs/items/battery.svg" alt="Battery" title="Battery" width="40"> | <img src="docs/items/iron_ingot.png" alt="Iron ingot" title="Iron ingot" width="40"> |
+
+The battery is also available in the creative **Ingredients** tab.
+
+<a name="library-and-reading-style"></a>
+## ![Library and reading style](docs/section-library.svg)
+
+Open the library with **R** while holding the reader. Choose **Contents** to jump to a chapter in the current EPUB, or **Close Book** to return to the sleep screen. Text files and EPUBs without a usable table of contents have no chapter list.
+
+In **Reading Style**, adjust the font, font size, justification, frontlight brightness, and warmth. Brightness and warmth apply only while the frontlight is on; at zero brightness the screen uses ambient light. The frontlight affects the reader, not the surrounding world. Shader packs can change its appearance, and the screen may darken depending on viewing direction.
+
+Settings and per-book positions are stored locally. Changing reading style repaginates books, so saved page numbers can lead to a different passage. The selected book and frontlight state are shared by your readers on the client; the light's on/off state is not saved.
+
+### Custom fonts
+
+Place legally obtained `.ttf` files in `ereader/fonts` inside your game directory. Open **Reading Style** and use the **Font** button to select one. After adding or replacing fonts while the game is running, choose **Refresh fonts**; this reloads resources. Fonts such as Bookerly are not included.
+
+### Custom sleep screen
+
+Place a PNG at `ereader/screensaver.png` in your game directory. A **360 × 384** image is a good starting point; other sizes are fitted without cropping. The image is displayed in grayscale above the library prompt. Changes are detected while the game is running; missing or invalid images fall back to the built-in artwork.
+
+<a name="format-support-and-limitations"></a>
+## ![Format support and limitations](docs/section-compatibility.svg)
+
+EPUB support includes raster images and a subset of inline, embedded, and linked CSS for relative font sizes and paragraph spacing. Image placement uses intrinsic dimensions rather than EPUB CSS; small images can appear inline, while larger images may occupy a separate page. Italics use Minecraft's synthetic slant.
+
+DRM, SVG images, embedded book fonts, external resources, and XML doctypes or DTD entities are not supported. Other EPUB styling may not be reproduced exactly.
+
+Book and image size limits help protect against excessive resource use, but large or complex files can still take time and memory to load. Use trusted books. EPUBs are limited to 1,024 spine items, 32 MiB of expanded spine content, 250,000 content nodes, and XML nesting depth 128, in addition to archive size limits. Images exceeding 4,096 pixels on either side or 16 million pixels are not displayed.
+
+## ![Building from source](docs/section-build.svg)
+
+With Java 25 installed, run:
+
+```shell
+./gradlew build
+```
+
+On Windows, use `gradlew.bat build` instead. For IDE launches, use the `run/ereader` directory for books and customization files.
+
+## ![License](docs/section-license.svg)
+
+This project is available under [CC0 1.0 Universal](LICENSE). Fonts and books you supply are separate and may have their own licensing terms.
