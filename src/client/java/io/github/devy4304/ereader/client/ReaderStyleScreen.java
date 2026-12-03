@@ -35,7 +35,7 @@ public class ReaderStyleScreen extends Screen {
 	protected void init() {
 		int buttonWidth = Math.min(200, width - 20);
 		int x = (width - buttonWidth) / 2;
-		int y = height / 2 - 84;
+		int y = height / 2 - 96;
 		Button fontButton = addRenderableWidget(Button.builder(Component.literal("Font: " + (ReaderStyle.fontFile().isEmpty() ? "Default" : ReaderStyle.fontFile())), button -> {
 			int index = -1;
 			for (int i = 0; i < fonts.size(); i++) if (fonts.get(i).name().equals(ReaderStyle.fontFile())) index = i;
@@ -71,11 +71,12 @@ public class ReaderStyleScreen extends Screen {
 		}).bounds(x, y + 48, buttonWidth, 20).build());
 		addRenderableWidget(percentSlider(x, y + 72, buttonWidth, "Brightness", ReaderStyle::brightness, ReaderStyle::setBrightness));
 		addRenderableWidget(percentSlider(x, y + 96, buttonWidth, "Warmth", ReaderStyle::warmth, ReaderStyle::setWarmth));
+		addRenderableWidget(percentSlider(x, y + 120, buttonWidth, "Closeness", ReaderStyle::closeness, ReaderStyle::setCloseness));
 		Button refresh = addRenderableWidget(Button.builder(Component.literal("Refresh fonts"), button -> refreshFonts())
-				.bounds(x, y + 120, buttonWidth, 20).build());
+				.bounds(x, y + 144, buttonWidth, 20).build());
 		refresh.active = !loading;
 		addRenderableWidget(Button.builder(Component.literal("Done"), button -> onClose())
-				.bounds(x, y + 144, buttonWidth, 20).build());
+				.bounds(x, y + 168, buttonWidth, 20).build());
 	}
 
 	private AbstractSliderButton percentSlider(int x, int y, int width, String label, IntSupplier getter, IntConsumer setter) {

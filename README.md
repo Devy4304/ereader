@@ -75,7 +75,7 @@ The battery is also available in the creative **Ingredients** tab.
 
 Open the library with **R** while holding the reader. Choose **Contents** to jump to a chapter in the current EPUB, or **Close Book** to return to the sleep screen. Text files and EPUBs without a usable table of contents have no chapter list.
 
-In **Reading Style**, adjust the font, font size, justification, frontlight brightness, and warmth. Brightness and warmth apply only while the frontlight is on; at zero brightness the screen uses ambient light. The frontlight affects the reader, not the surrounding world. Shader packs can change its appearance, and the screen may darken depending on viewing direction.
+In **Reading Style**, adjust the font, font size, justification, raised reader closeness, frontlight brightness, and warmth. Closeness applies to both hands, with 50% preserving the default position. Brightness and warmth apply only while the frontlight is on; at zero brightness the screen uses ambient light. The frontlight affects the reader, not the surrounding world. Shader packs can change its appearance, and the screen may darken depending on viewing direction.
 
 Settings and per-book positions are stored locally. Changing reading style repaginates books, so saved page numbers can lead to a different passage. The selected book and frontlight state are shared by your readers on the client; the light's on/off state is not saved.
 
@@ -85,7 +85,7 @@ Place legally obtained `.ttf` files in `ereader/fonts` inside your game director
 
 ### Custom sleep screen
 
-Place a PNG at `ereader/screensaver.png` in your game directory. A **360 × 384** image is a good starting point; other sizes are fitted without cropping. The image is displayed in grayscale above the library prompt. Changes are detected while the game is running; missing or invalid images fall back to the built-in artwork.
+Place a PNG at `ereader/screensaver.png` in your game directory. A **360 × 440** image is a good starting point; other sizes are fitted without cropping. The image is displayed in grayscale with the library prompt overlaid near the bottom. Changes are detected while the game is running; missing or invalid images fall back to the built-in artwork.
 
 <a name="format-support-and-limitations"></a>
 ## ![Format support and limitations](docs/section-compatibility.svg)

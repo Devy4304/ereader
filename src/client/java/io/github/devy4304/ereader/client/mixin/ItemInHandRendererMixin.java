@@ -3,6 +3,7 @@ package io.github.devy4304.ereader.client.mixin;
 import com.mojang.blaze3d.vertex.PoseStack;
 import io.github.devy4304.ereader.MinecraftEreader;
 import io.github.devy4304.ereader.client.MinecraftEreaderClient;
+import io.github.devy4304.ereader.client.ReaderStyle;
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.renderer.ItemInHandRenderer;
 import net.minecraft.client.renderer.SubmitNodeCollector;
@@ -26,7 +27,8 @@ public abstract class ItemInHandRendererMixin {
 		if (MinecraftEreaderClient.raisedHand != hand || !stack.is(MinecraftEreader.READER)) return;
 		boolean right = (hand == InteractionHand.MAIN_HAND) == (player.getMainArm() == HumanoidArm.RIGHT);
 		pose.pushPose();
-		pose.translate(hand == InteractionHand.OFF_HAND ? -0.42f : 0.0f, -0.05f, hand == InteractionHand.OFF_HAND ? -1.10f : -0.95f);
+		float closenessOffset = (ReaderStyle.closeness() - 50) / 200.0f;
+		pose.translate(hand == InteractionHand.OFF_HAND ? -0.42f : 0.0f, -0.05f, (hand == InteractionHand.OFF_HAND ? -1.10f : -0.95f) + closenessOffset);
 		renderItem(player, stack, right ? ItemDisplayContext.FIRST_PERSON_RIGHT_HAND : ItemDisplayContext.FIRST_PERSON_LEFT_HAND, pose, collector, light);
 		pose.popPose();
 		ci.cancel();

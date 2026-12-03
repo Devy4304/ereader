@@ -81,19 +81,25 @@ final class ReaderScreensaver {
 			g.setColor(new Color(235, 235, 231));
 			g.fillRect(0, 0, WIDTH, HEIGHT);
 			if (custom == null) {
+				g.scale(1, (double) HEIGHT / ART_HEIGHT);
 				drawBuiltin(g);
+				g.scale(1, (double) ART_HEIGHT / HEIGHT);
 			} else {
-				double scale = Math.min((double) WIDTH / custom.getWidth(), (double) ART_HEIGHT / custom.getHeight());
+				double scale = Math.min((double) WIDTH / custom.getWidth(), (double) HEIGHT / custom.getHeight());
 				int w = Math.max(1, (int) Math.round(custom.getWidth() * scale));
 				int h = Math.max(1, (int) Math.round(custom.getHeight() * scale));
-				g.drawImage(custom, (WIDTH - w) / 2, (ART_HEIGHT - h) / 2, w, h, null);
+				g.drawImage(custom, (WIDTH - w) / 2, (HEIGHT - h) / 2, w, h, null);
 			}
 			g.setColor(new Color(235, 235, 231));
-			g.fillRect(0, ART_HEIGHT, WIDTH, HEIGHT - ART_HEIGHT);
+			g.fillRoundRect(52, 388, 256, 36, 12, 12);
 			g.setColor(new Color(42, 42, 42));
 			g.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 19));
 			String prompt = "Press R to open library";
-			g.drawString(prompt, (WIDTH - g.getFontMetrics().stringWidth(prompt)) / 2, 419);
+			var glyphs = g.getFont().createGlyphVector(g.getFontRenderContext(), prompt);
+			var bounds = glyphs.getPixelBounds(g.getFontRenderContext(), 0, 0);
+			int x = (WIDTH - bounds.width) / 2 - bounds.x;
+			int y = 388 + (36 - bounds.height) / 2 - bounds.y;
+			g.drawGlyphVector(glyphs, x, y);
 		} finally {
 			g.dispose();
 		}

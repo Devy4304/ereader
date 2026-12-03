@@ -20,6 +20,7 @@ public final class ReaderStyle {
 	private static boolean justified = true;
 	private static int brightness = 100;
 	private static int warmth = 0;
+	private static int closeness = 50;
 	private static boolean loaded;
 
 	private ReaderStyle() {
@@ -48,6 +49,11 @@ public final class ReaderStyle {
 	public static int warmth() {
 		load();
 		return warmth;
+	}
+
+	public static int closeness() {
+		load();
+		return closeness;
 	}
 
 	public static int width() {
@@ -106,6 +112,12 @@ public final class ReaderStyle {
 		save();
 	}
 
+	public static void setCloseness(int value) {
+		load();
+		closeness = clampPercent(value);
+		save();
+	}
+
 	private static int clampPercent(int value) {
 		return Math.max(0, Math.min(100, value));
 	}
@@ -138,6 +150,7 @@ public final class ReaderStyle {
 			if (value.equalsIgnoreCase("true") || value.equalsIgnoreCase("false")) justified = Boolean.parseBoolean(value);
 			brightness = parsePercent(properties.getProperty("brightness", "100"), 100);
 			warmth = parsePercent(properties.getProperty("warmth", "0"), 0);
+			closeness = parsePercent(properties.getProperty("closeness", "50"), 50);
 		} catch (IOException | IllegalArgumentException | SecurityException e) {
 			MinecraftEreader.LOGGER.warn("Could not load reader style", e);
 		}
@@ -150,6 +163,7 @@ public final class ReaderStyle {
 		properties.setProperty("justified", Boolean.toString(justified));
 		properties.setProperty("brightness", Integer.toString(brightness));
 		properties.setProperty("warmth", Integer.toString(warmth));
+		properties.setProperty("closeness", Integer.toString(closeness));
 		try {
 			Path file = file();
 			Files.createDirectories(file.getParent());
